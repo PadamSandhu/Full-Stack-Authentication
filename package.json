@@ -1,0 +1,19 @@
+{
+  "name": "full-stack-authentication",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack JWT authentication service and React Redux client",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "start:server": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "start:client": "npm --prefix client start",
+    "build:client": "npm --prefix client run build",
+    "mock-server": "npm --prefix client run mock-server"
+  },
+  "author": "Padam Sandhu",
+  "license": "MIT"
+}
