@@ -1,0 +1,46 @@
+{
+  "name": "full-stack-auth-client",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript React and Redux JWT authentication client",
+  "scripts": {
+    "start": "webpack-dev-server --mode development",
+    "build": "webpack --mode production",
+    "typecheck": "tsc --noEmit",
+    "test": "mocha -r ts-node/register -r ./test/setup.ts 'test/**/*.test.ts' 'test/**/*.test.tsx' --timeout 10000 --exit",
+    "mock-server": "node ./mock-server/server.js"
+  },
+  "author": "Padam Sandhu",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "0.18.1",
+    "react": "16.4.1",
+    "react-dom": "16.4.1",
+    "react-redux": "5.0.7",
+    "react-router-dom": "4.3.1",
+    "redux": "4.0.0",
+    "redux-thunk": "2.3.0"
+  },
+  "devDependencies": {
+    "@types/history": "4.7.0",
+    "@types/jsdom": "11.0.5",
+    "@types/mocha": "5.2.2",
+    "@types/node": "10.3.2",
+    "@types/react": "16.4.0",
+    "@types/react-dom": "16.0.6",
+    "@types/react-redux": "6.0.2",
+    "@types/react-router": "4.0.26",
+    "@types/react-router-dom": "4.2.7",
+    "css-loader": "0.28.11",
+    "html-webpack-plugin": "3.2.0",
+    "jsdom": "11.11.0",
+    "mocha": "5.2.0",
+    "style-loader": "0.21.0",
+    "ts-loader": "4.4.1",
+    "ts-node": "6.1.1",
+    "typescript": "2.9.2",
+    "webpack": "4.12.0",
+    "webpack-cli": "3.0.7",
+    "webpack-dev-server": "3.1.4"
+  }
+}
