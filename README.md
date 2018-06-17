@@ -1,8 +1,14 @@
 # Full-Stack Authentication
 
-Back end implemented with Express, Passport and MongoDB issuing JWTs; front end implemented in TypeScript, React and Redux. Also includes a simple API returning static responses, for testing purposes. Passwords longer than 72 bytes will cause a 422 error, instead of being silently truncated. In production, the application will fail to start if no 32-character secret is specified to sign JWTs.
+The backend, under `server/`, uses Express, Passport and Mongoose, and runs on port 3090. The frontend, under `client/`, uses TypeScript, React and Redux, and runs on port 3000. As `bcrypt` will ignore any bytes beyond the first 72 bytes of a UTF-8 string when generating a hash, both signup and login will fail with status 422 if given a password more than 72 bytes long. Also, the app will fail to start in production if `JWT_SECRET` is less than 32 characters.
 
-## Quick Start
+![Full-stack Passport JWT authentication flow](docs/architecture.svg)
+
+## Running without a local Mongo daemon
+
+If you want to run the UI locally and don't have Mongo running, you can either set `MONGODB_URI=memory` and run the full Express server, or run `npm run mock-server` from within `client/`. This runs a simple static mock of the API on port 3090.
+
+Copy `.env.example` to `.env`, run `npm run install:all` to install dependencies for both server and client, then `npm test` to run all tests:
 
 ```bash
 cp .env.example .env
@@ -11,36 +17,4 @@ npm test
 MONGODB_URI=memory npm run start:server
 ```
 
-## Scripts
-
-| Script | Command |
-| --- | --- |
-| `npm run install:all` | `npm --prefix server install && npm --prefix client install` |
-| `npm test` | `npm --prefix server test && npm --prefix client test` |
-| `npm run test:server` | `npm --prefix server test` |
-| `npm run test:client` | `npm --prefix client test` |
-| `npm run start:server` | `npm --prefix server start` |
-| `npm run dev:server` | `npm --prefix server run dev` |
-| `npm run start:client` | `npm --prefix client start` |
-| `npm run build:client` | `npm --prefix client run build` |
-| `npm run mock-server` | `npm --prefix client run mock-server` |
-
-## Environment
-
-```ini
-NODE_ENV=development
-PORT=3090
-MONGODB_URI=mongodb://localhost:27017/auth
-JWT_SECRET=replace-with-at-least-32-random-bytes-in-production
-JWT_EXPIRES_IN=1h
-JWT_ISSUER=full-stack-auth
-BCRYPT_ROUNDS=10
-CORS_ORIGIN=http://localhost:3000
-
-REACT_APP_API_URL=http://localhost:3090
-MOCK_API_PORT=3090
-```
-
-## License
-
-MIT
+In a second terminal, `npm run start:client` starts the React dev server on `:3000`.
