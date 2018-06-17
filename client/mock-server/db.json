@@ -1,0 +1,10 @@
+{
+  "users": [
+    {
+      "id": "usr_seed_01",
+      "email": "demo@example.com",
+      "passwordSalt": "736565645f73616c745f323031385f3031",
+      "passwordDigest": "dddf94a14f340ba7dc11466cf18f14d64dc7b1dfcb9a25938deaedae54f86625"
+    }
+  ]
+}
